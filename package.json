@@ -4,7 +4,7 @@
   "displayName": "Easy MQTT",
   "description": "Homebridge plugin for MQTT devices",
   "type": "module",
-  "version": "2.3.1",
+  "version": "2.3.1-irrigation.1",
   "homepage": "https://github.com/mpatfield/homebridge-easy-mqtt#readme",
   "repository": {
     "type": "git",
@@ -38,7 +38,8 @@
     "i18n:merge": "node --import tsx ./scripts/i18n-merge.ts",
     "i18n:missing": "node --import tsx ./scripts/i18n-missing.ts",
     "lint": "eslint . --fix --max-warnings=0",
-    "prepublishOnly": "npm run lint && npm run build"
+    "prepublishOnly": "npm run lint && npm run build",
+    "prepare": "npm run build"
   },
   "keywords": [
     "homebridge",
