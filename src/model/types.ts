@@ -436,6 +436,8 @@ export type IrrigationValveConfig = {
   topicGetValveInUse: string,
   topicSetValveActive: string,
   topicGetValveRemainingDuration?: string,
+  topicGetValveSetDuration?: string,
+  topicSetValveSetDuration?: string,
 }
 
 export type IrrigationSystemConfig = BaseAccessoryConfig & {
@@ -444,6 +446,8 @@ export type IrrigationSystemConfig = BaseAccessoryConfig & {
   minimumDuration?: number,
   maximumDuration?: number,
   simulateDuration?: boolean,
+  topicGetActive?: string,
+  topicSetActive?: string,
   valueActive: string,
   valueInactive: string,
   valueInUse: string,

@@ -152,6 +152,14 @@
           "topicGetValveRemainingDuration": {
             "type": "string",
             "title": "${config.title.topicGetValveRemainingDuration}"
+          },
+          "topicGetValveSetDuration": {
+            "type": "string",
+            "title": "${config.title.topicGetValveSetDuration}"
+          },
+          "topicSetValveSetDuration": {
+            "type": "string",
+            "title": "${config.title.topicSetValveSetDuration}"
           }
         },
         "allOf": [
@@ -3066,7 +3074,7 @@
                   "type": "fieldset",
                   "notitle": true,
                   "condition": {
-                    "functionBody": "return ['AirPurifier', 'Fanv2', 'HeaterCooler'].includes(model.accessories?.[arguments[1]]?.info?.type);"
+                    "functionBody": "return ['AirPurifier', 'Fanv2', 'HeaterCooler', 'IrrigationSystem'].includes(model.accessories?.[arguments[1]]?.info?.type);"
                   },
                   "items": [
                     {
@@ -3589,6 +3597,21 @@
                         },
                         {
                           "key": "accessories[].valves[].topicSetValveActive",
+                          "flex": "0 0 50%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "div",
+                      "displayFlex": true,
+                      "flex-direction": "row",
+                      "items": [
+                        {
+                          "key": "accessories[].valves[].topicGetValveSetDuration",
+                          "flex": "0 0 50%"
+                        },
+                        {
+                          "key": "accessories[].valves[].topicSetValveSetDuration",
                           "flex": "0 0 50%"
                         }
                       ]

@@ -26,6 +26,12 @@ const da = {
 
   irrigation: {
     badValveConfig: '%s valve config is missing required field: %s', // accessory name, field name
+    systemActive: '%s system is active', // accessory name
+    systemInactive: '%s system is inactive', // accessory name
+    systemActiveSet: 'Setting %s system to active…', // accessory name
+    systemInactiveSet: 'Setting %s system to inactive…', // accessory name
+    systemActiveIgnoredRunning: '%s ignored system activation because a valve is already active', // accessory name
+    systemActiveIgnoredValve: '%s ignored system activation because a valve was turned on instead', // accessory name
   },
 
   mqttClient: {

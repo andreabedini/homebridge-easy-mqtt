@@ -22,7 +22,9 @@ export class ValveAccessory extends HomeKitAccessory<ValveConfig> {
 
   private durationFinishTime?: number;
 
-  constructor(dependency: MQTTAccessoryDependency<ValveConfig>) {
+  // onActiveSet is called after HomeKit (not MQTT) sets the valve's Active,
+  // so that an irrigation system can tell a user's choice from a state update.
+  constructor(dependency: MQTTAccessoryDependency<ValveConfig>, onActiveSet?: (active: boolean) => void) {
     super(dependency);
 
     this.setCharacteristicValue(HKCharacteristicKey.ValveType, this.toValveTypeCV(this.config.valveType));
@@ -32,7 +34,7 @@ export class ValveAccessory extends HomeKitAccessory<ValveConfig> {
       this.bindOnUpdateNumericBoolean(HKCharacteristicKey.Active, 'valueActive', strings.valve.active, strings.valve.inactive), true,
       'topicSetValveActive',
       this.bindOnSetBoolean(HKCharacteristicKey.Active, 'topicSetValveActive', 'valueActive', 'valueInactive',
-        dependency.Characteristic.Active.ACTIVE, strings.valve.activeSet, strings.valve.inactiveSet),
+        dependency.Characteristic.Active.ACTIVE, strings.valve.activeSet, strings.valve.inactiveSet, onActiveSet),
     );
 
     this.setup(HKCharacteristicKey.InUse, dependency.Characteristic.InUse.NOT_IN_USE,
